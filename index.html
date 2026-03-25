@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HidroEnergía Global | Proyecto Bootcamp 2026</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --azul-marino: #1a2a6c;
+            --verde-limon: #ccff00;
+            --beige: #f5f5dc;
+            --rosa-pastel: #ffc0cb;
+            --amarillo-pastel: #fff9ae;
+            --celeste: #a2d2ff;
+            --blanco: #ffffff;
+            --naranja: #ff6600;
+        }
+
+        body {
+            font-family: 'Montserrat', 'Segoe UI', sans-serif;
+            margin: 0;
+            background-color: var(--beige);
+            color: var(--azul-marino);
+            line-height: 1.6;
+        }
+
+        /* --- HERO SECTION UNIFICADO (IMAGEN COMPLETA) --- */
+        header {
+            background-image: url('cascada.webp');
+            background-size: cover;
+            background-position: center;
+            height: 550px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 10px solid var(--verde-limon);
+        }
+
+        /* Lema Azul movido adentro con sombra blanca */
+        .hero-slogan { 
+            font-size: 2rem; 
+            color: white; 
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8); 
+            font-weight: bold; 
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        header h1 { 
+            font-size: 4.5rem; 
+            color: white; 
+            text-shadow: 4px 4px 15px rgba(0,0,0,0.9); 
+            margin: 0;
+            letter-spacing: 4px;
+        }
+
+        header p.bootcamp-tag { 
+            color: white; 
+            font-size: 1rem; 
+            font-weight: bold; 
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.8);
+            background: rgba(26, 42, 108, 0.4);
+            padding: 8px 30px;
+            border-radius: 50px;
+            margin-top: 15px;
+        }
+
+        .container { max-width: 1200px; margin: auto; padding: 40px 20px; }
+
+        .card {
+            background: var(--blanco);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 12px 12px 0px var(--azul-marino);
+            margin-bottom: 50px;
+            border: 2px solid var(--azul-marino);
+        }
+
+        h2.card-title { font-size: 2.2rem; border-left: 6px solid var(--verde-limon); padding-left: 15px; margin-top: 0; }
+
+        /* Sección Teórica */
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-top: 20px; }
+        .info-item { background: var(--amarillo-pastel); padding: 25px; border-radius: 20px; border: 2px solid var(--azul-marino); text-align: center; }
+        .info-item img { width: 100%; border-radius: 15px; margin-bottom: 15px; height: 180px; object-fit: cover; }
+
+        /* Dashboard de Gráficos */
+        .dashboard-controls { display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; flex-wrap: wrap; }
+        .btn-control {
+            padding: 12px 25px; border: 2px solid var(--azul-marino); border-radius: 50px;
+            cursor: pointer; font-weight: bold; background: white; transition: 0.3s; font-size: 1rem;
+        }
+        .btn-active { background: var(--verde-limon) !important; color: var(--azul-marino); }
+        .chart-container { position: relative; height: 450px; width: 100%; }
+
+        /* SECCIÓN CURIOSIDADES (8 DATOS INTERACTIVOS) */
+        .curiosity-card { background: var(--blanco); padding: 40px; border-radius: 30px; border: 3px dashed var(--azul-marino); text-align: center; }
+        .btn-curio-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 25px; }
+        
+        .btn-curio { 
+            padding: 15px; border-radius: 15px; border: 2px solid var(--azul-marino);
+            cursor: pointer; font-weight: bold; transition: 0.3s; color: var(--azul-marino);
+        }
+        .btn-curio:hover { transform: scale(1.1) rotate(2deg); filter: brightness(1.1); }
+
+        /* Fuentes Variadas */
+        .font-c { font-family: 'Courier New', monospace; background: var(--rosa-pastel); }
+        .font-g { font-family: 'Georgia', serif; background: var(--amarillo-pastel); }
+        .font-v { font-family: 'Verdana', sans-serif; background: var(--verde-limon); }
+        .font-i { font-family: 'Impact', sans-serif; background: var(--celeste); }
+
+        .display-fact { background: var(--gris-claro); padding: 30px; border-radius: 15px; min-height: 100px; font-size: 1.3rem; font-weight: 500; text-align: center; }
+
+        /* Tabla Interactiva */
+        .search-field { width: 100%; padding: 15px; margin-bottom: 20px; border-radius: 12px; border: 2px solid var(--azul-marino); font-size: 1.1rem; }
+        .table-scroll { max-height: 450px; overflow-y: auto; border: 3px solid var(--azul-marino); border-radius: 20px; }
+        table { width: 100%; border-collapse: collapse; background: var(--blanco); }
+        th { background: var(--azul-marino); color: white; padding: 20px; position: sticky; top: 0; z-index: 10; }
+        td { padding: 15px; border-bottom: 1px solid #ddd; text-align: center; }
+        tr:hover { background: var(--rosa-pastel) !important; }
+        .colombia-highlight { background: var(--verde-limon) !important; font-weight: bold; }
+
+        /* Footer */
+        footer { background: var(--azul-marino); color: white; padding: 60px 20px; text-align: center; margin-top: 60px; position: relative; }
+        .footer-dashboard { display: flex; justify-content: center; gap: 30px; margin-bottom: 30px; flex-wrap: wrap; }
+        .btn-info-page { background: transparent; color: var(--verde-limon); padding: 15px 35px; border: 2px solid var(--verde-limon); border-radius: 10px; font-weight: bold; text-decoration: none; transition: 0.3s; }
+        .btn-info-page:hover { background: var(--verde-limon); color: var(--azul-marino); }
+        .love-tag { position: absolute; bottom: 15px; right: 25px; color: var(--naranja); font-weight: bold; font-size: 0.9rem; }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="hero-slogan">ENERGÍA LIMPIA PARA UN FUTURO SOSTENIBLE</div>
+    <h1>HIDRO-REVOLUCIÓN</h1>
+    <p class="bootcamp-tag">PROYECTO BOOTCAMP RENOVABLES 2026</p>
+</header>
+
+<div class="container">
+    
+    <section class="card">
+        <h2 class="card-title">Qué es la Energía Hidroeléctrica</h2>
+        <p>Es la energía renovable obtenida al aprovechar la <strong>fuerza del agua</strong> en movimiento (ríos, saltos, mareas). Es la fuente renovable más madura y confiable, actuando como "batería natural" que estabiliza la red eléctrica mundial.</p>
+        
+        <div class="info-grid">
+            <div class="info-item">
+                <img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=500&q=80" alt="Planta hidroeléctrica">
+                <h3>🌍 Importancia Ambiental</h3>
+                <p>Juega un papel vital en la transición energética, evitando la quema masiva de combustibles fósiles.</p>
+            </div>
+            <div class="info-item">
+                <img src="https://images.unsplash.com/photo-1466611653911-95282fc3656b?auto=format&fit=crop&w=500&q=80" alt="Energías limpias">
+                <h3>📉 Reducción de CO2</h3>
+                <p>Por cada TWh generado, ahorramos la emisión de 0.5 millones de toneladas de gases contaminantes al año.</p>
+            </div>
+            <div class="info-item">
+                <img src="https://images.unsplash.com/photo-1509391366360-fe5bb58583bb?auto=format&fit=crop&w=500&q=80" alt="Turbina moderna">
+                <h3>⚡ Beneficios y Costos</h3>
+                <p>Proporciona energía a bajo costo, crea embalses para riego y tiene una vida útil superior a 80 años.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2 class="card-title" style="text-align: center;">Dashboard de Datos (1965-2022)</h2>
+        <div class="dashboard-controls">
+            <button class="btn-control btn-active" onclick="changeChart('bar', this)">Producción</button>
+            <button class="btn-control" onclick="changeChart('pie', this)">Mix Energético</button>
+            <button class="btn-control" onclick="changeChart('line', this)">Tendencia</button>
+            <button class="btn-control" onclick="changeChart('area', this)">Renovable %</button>
+        </div>
+        <div class="chart-container">
+            <canvas id="mainChart"></canvas>
+        </div>
+    </section>
+
+    <section class="curiosity-card">
+        <h2 class="card-title" style="text-align:center;">💡 8 Curiosidades Hidroeléctricas</h2>
+        <div class="btn-curio-grid">
+            <button class="btn-curio font-c" onclick="verCuriosidad(0)">Récord</button>
+            <button class="btn-curio font-g" onclick="verCuriosidad(1)">Batería</button>
+            <button class="btn-curio font-v" onclick="verCuriosidad(2)">CO2</button>
+            <button class="btn-curio font-i" onclick="verCuriosidad(3)">Peces</button>
+            <button class="btn-curio font-c" onclick="verCuriosidad(4)">Planeta</button>
+            <button class="btn-curio font-g" onclick="verCuriosidad(5)">Duración</button>
+            <button class="btn-curio font-v" onclick="verCuriosidad(6)">Agua</button>
+            <button class="btn-curio font-i" onclick="verCuriosidad(7)">Futuro</button>
+        </div>
+        <div class="display-fact" id="cajaCuriosidad">Haz clic en un botón de arriba para descubrir datos asombrosos.</div>
+    </section>
+
+    <section class="card">
+        <h2 class="card-title">Explorador de Países (Global Data)</h2>
+        <input type="text" id="busquedaTable" class="search-field" placeholder="🔎 Busca un país (Ej: Colombia, Brazil, Canada...)" onkeyup="filterTable()">
+        <div class="table-scroll">
+            <table id="miTabla">
+                <thead><tr><th>País</th><th>TWh (2022)</th><th>Impacto</th><th>Ahorro CO2 (Mt)</th></tr></thead>
+                <tbody id="tableBody">
+                    <tr class="colombia-highlight"><td>Colombia</td><td>55.3</td><td>Líder Regional</td><td>27.6</td></tr>
+                    <tr><td>Brazil</td><td>391.2</td><td>Potencia</td><td>195.6</td></tr>
+                    <tr><td>Canada</td><td>382.1</td><td>Sostenido</td><td>191.0</td></tr>
+                    <tr><td>China</td><td>1,302.5</td><td>Máximo Mundial</td><td>651.2</td></tr>
+                    <tr><td>Noruega</td><td>129.5</td><td>Total (98%)</td><td>64.7</td></tr>
+                    <tr><td>Rusia</td><td>197.8</td><td>Estable</td><td>98.9</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <div class="footer-dashboard">
+        <a href="https://www.iea.org" target="_blank" class="btn-info-page">IEA Oficial</a>
+        <a href="https://www.irena.org" target="_blank" class="btn-info-page">IRENA</a>
+        <a href="https://www.olade.org" target="_blank" class="btn-info-page">OLADE</a>
+    </div>
+    <p>© 2026 Bootcamp de Programación de Energías Renovables.</p>
+    <div class="love-tag">hecho con amor y codigo limpio</div>
+</footer>
+
+<script>
+    // Gráficos
+    let currentChart;
+    const ctx = document.getElementById('mainChart').getContext('2d');
+    const dataConfigs = {
+        bar: { type: 'bar', data: { labels: ['Hidro', 'Solar', 'Eólica'], datasets: [{ label: 'TWh Generados', data: [4300, 1200, 2100], backgroundColor: ['#1a2a6c', '#ccff00', '#ffc0cb'] }] } },
+        pie: { type: 'pie', data: { labels: ['Fósiles', 'Hidro', 'Otras Renovables'], datasets: [{ data: [65, 25, 10], backgroundColor: ['#1a2a6c', '#ccff00', '#ffc0cb'] }] } },
+        line: { type: 'line', data: { labels: ['1970', '1995', '2022'], datasets: [{ label: 'TWh Globales', data: [1100, 2500, 4300], borderColor: '#1a2a6c', fill: false }] } },
+        area: { type: 'line', data: { labels: ['2015', '2018', '2022'], datasets: [{ label: 'Renovable %', data: [22, 27, 30], fill: true, backgroundColor: 'rgba(204, 255, 0, 0.4)', borderColor: '#1a2a6c' }] } }
+    };
+
+    function changeChart(tipo, btn) {
+        if(currentChart) currentChart.destroy();
+        currentChart = new Chart(ctx, dataConfigs[tipo]);
+        document.querySelectorAll('.btn-control').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+    }
+
+    // 8 Curiosidades
+    const curiosityFacts = [
+        "La represa de las Tres Gargantas en China es la planta de energía más grande del mundo.",
+        "Se llama 'batería de agua' porque se puede guardar el agua arriba y la suelta solo cuando el mundo necesita luz.",
+        "Cada TWh generado por agua evita la emisión de 0.5 millones de toneladas de CO2 al año.",
+        "Existen 'escaleras para peces' en las represas modernas para que la fauna pueda seguir su camino.",
+        "El ciclo natural de evaporación y lluvia es el motor gratuito e infinito de esta energía.",
+        "Las plantas hidroeléctricas modernas pueden durar más de 80 años funcionando perfectamente.",
+        "Para el 2050, se espera que la hidroelectricidad sea el respaldo principal de toda la red mundial.",
+        "Noruega obtiene casi el 100% de su electricidad de la energía hidroeléctrica."
+    ];
+    function verCuriosidad(i) { document.getElementById('cajaCuriosidad').innerText = curiosityFacts[i]; }
+
+    // Tabla
+    function filterTable() {
+        let val = document.getElementById('busquedaTable').value.toLowerCase();
+        let rows = document.getElementById('tableBody').getElementsByTagName('tr');
+        for (let row of rows) { row.style.display = row.innerText.toLowerCase().includes(val) ? "" : "none"; }
+    }
+
+    // Iniciar con Barras
+    window.onload = () => { currentChart = new Chart(ctx, dataConfigs.bar); };
+</script>
+
+</body>
+</html>
